@@ -1,0 +1,79 @@
+{
+  "info": {
+    "name": "IBM Catalogue REST API",
+    "description": "Read-only IBM Catalogue REST API (v1) collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "apiKey",
+      "value": "<API_ACCESS_KEY>"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{apiKey}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Get All Catalog Items (Default Pagination)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/catalog"
+      }
+    },
+    {
+      "name": "Get Courses Only",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/catalog?type=course&page=1&limit=20"
+      }
+    },
+    {
+      "name": "Get Labs Only",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/catalog?type=lab&page=1&limit=20"
+      }
+    },
+    {
+      "name": "Filter Premium Courses",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/catalog?type=course&premium=true"
+      }
+    },
+    {
+      "name": "Filter Featured for Smash",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/catalog?featured_for_smash=true"
+      }
+    },
+    {
+      "name": "Search & Combined Filters",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/catalog?type=all&search=python&level=Beginner&topic=Data&page=1&limit=10"
+      }
+    }
+  ]
+}

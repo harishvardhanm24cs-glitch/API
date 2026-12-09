@@ -1,0 +1,28 @@
+{
+  "name": "ibm-catalog-api",
+  "version": "1.0.0",
+  "description": "Read-only IBM Catalogue REST API backed by local MySQL",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "generate:key": "node scripts/generateApiKey.js",
+    "db:init": "node scripts/dbInit.js",
+    "import:data": "node scripts/importData.js",
+    "db:verify": "node scripts/dbVerify.js",
+    "test": "node --test tests"
+  },
+  "private": true,
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.1",
+    "morgan": "^1.12.1",
+    "mysql2": "^3.26.4"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
+}
